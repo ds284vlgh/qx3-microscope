@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>QX3 Microscope</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+</head>
+<body>
+  <div class="app">
+    <main class="stage">
+      <canvas id="view" width="1056" height="864" aria-label="Microscope preview"></canvas>
+    </main>
+
+    <aside class="side">
+      <h1>QX3 Microscope</h1>
+      <button id="btn-connect" type="button">Connect QX3</button>
+
+      <div id="panel-controls" class="disabled">
+        <div class="section-label">Mode</div>
+        <button id="btn-live" class="active" type="button">Live Video</button>
+        <button id="btn-snap" type="button">Snapshot Mode</button>
+
+        <div class="section-label">Lighting</div>
+        <label class="toggle-row">Top Light <input id="tog-top" type="checkbox" checked /></label>
+        <label class="toggle-row">Bottom Light <input id="tog-bottom" type="checkbox" checked /></label>
+
+        <div class="section-label">Optional</div>
+        <label class="toggle-row">Focus Assist <input id="tog-assist" type="checkbox" /></label>
+
+        <div id="assist-panel" hidden>
+          <div class="meter" aria-label="Focus meter">
+            <div id="focus-fill"></div>
+            <div id="focus-peak"></div>
+          </div>
+          <div id="focus-label" class="hint">sharpness 0.0  peak 0.0</div>
+          <div class="hint">Turn focus dial until bar is highest</div>
+          <button id="btn-auto" type="button">Auto Brightness/Contrast</button>
+          <button id="btn-reset-peak" type="button">Reset Focus Peak</button>
+        </div>
+
+        <button id="btn-capture" type="button">Capture Picture</button>
+      </div>
+
+      <p class="hint">
+        Chrome OS: plug in and Connect. Linux (dev): run
+        <code>scripts/qx3_webusb_unbind.sh</code> first so gspca releases the device.
+      </p>
+      <p class="hint">
+        Open source · MIT (+ LGPL CPiA decoder) ·
+        <a href="LICENSE" style="color:#8eb7ff">License</a> ·
+        <a href="NOTICE" style="color:#8eb7ff">Notice</a>
+      </p>
+    </aside>
+
+    <footer class="statusbar" id="status">Starting…</footer>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
