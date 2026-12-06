@@ -1,0 +1,22 @@
+{
+  "name": "qx3-microscope",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebUSB app for the Intel Play / Digital Blue QX3 USB microscope",
+  "license": "MIT",
+  "scripts": {
+    "start": "./scripts/serve.sh",
+    "serve": "./scripts/serve.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ds284vlgh/qx3-microscope.git"
+  },
+  "keywords": [
+    "qx3",
+    "microscope",
+    "webusb",
+    "chromeos",
+    "cpia"
+  ]
+}

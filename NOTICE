@@ -1,0 +1,24 @@
+QX3 Microscope WebUSB App
+=========================
+
+Except where noted below, this project is licensed under the MIT License.
+See LICENSE.
+
+Third-party / derived components
+--------------------------------
+
+js/cpia_decode.js
+  Port of the CPiA video decoder from FFmpeg libavcodec/cpia.c
+  (and related libv4lconvert/cpia1 logic referenced there).
+  Licensed under the GNU Lesser General Public License v2.1 or later.
+  See LICENSES/LGPL-2.1-or-later.txt and the file header in js/cpia_decode.js.
+  Upstream: https://ffmpeg.org/ / https://github.com/FFmpeg/FFmpeg
+
+Protocol reference
+------------------
+
+USB command sequences and QX3 illuminator GPIO behavior were implemented by
+referencing the Linux kernel gspca CPiA1 driver documentation and source
+(drivers/media/usb/gspca/cpia1.c). That kernel driver is GPL-2.0; this project
+does not include GPL kernel source. The browser driver here is an independent
+reimplementation for WebUSB.

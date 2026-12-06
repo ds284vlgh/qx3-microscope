@@ -1,0 +1,16 @@
+# Intel Play / Digital Blue QX3 (0813:0001) — WebUSB access on Linux
+#
+# Install:
+#   sudo cp 99-qx3-webusb.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger
+#
+# Grants user access to the USB device node and unbinds gspca so Chromium
+# WebUSB can claimInterface. On Chrome OS this rule is unnecessary (GSPCA
+# is not built into the Chrome OS kernel).
+
+# Permissions for WebUSB / libusb userspace open
+SUBSYSTEM=="usb", ATTR{idVendor}=="0813", ATTR{idProduct}=="0001", MODE="0666", TAG+="uaccess"
+
+# Auto-unbind gspca_cpia1 when it claims the QX3 (Linux only)
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0813", ATTRS{idProduct}=="0001", DRIVER=="cpia1", RUN+="/bin/sh -c 'echo -n %k > /sys/bus/usb/drivers/cpia1/unbind'"

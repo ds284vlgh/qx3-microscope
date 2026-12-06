@@ -1,0 +1,11 @@
+{
+  "name": "QX3 Microscope",
+  "short_name": "QX3",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#181a1e",
+  "theme_color": "#1e6ebe",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
