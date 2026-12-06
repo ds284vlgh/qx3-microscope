@@ -55,8 +55,8 @@ Replug the microscope to restore the normal Linux V4L2/`gspca` path for other ap
 ## Deployment
 
 Pushes to `main` deploy automatically to GitHub Pages via
-[`.github/workflows/pages.yml`](.github/workflows/pages.yml)
-(repo **Settings → Pages → Build and deployment → Source: GitHub Actions**).
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+Requires **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## License
 
